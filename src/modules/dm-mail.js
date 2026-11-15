@@ -15,6 +15,7 @@ const handleDirectMessage = async (message) => {
     }
 
     const modMessage = {
+      allowedMentions: { parse: [] },
       content: `Received a DM from ${author}:\n\`\`\`\n${message.content.replace(/```/g, '[code block]')}\n\`\`\`Use \`/botdm user:${author.id} message:\` to reply, \`/mutedm user:${author.id} time:\` to mute`,
       files: message.attachments.map(i => ({
         name: i.name,
@@ -75,7 +76,8 @@ const handleSendDirectMessage = async (interaction) => {
 
   if (sentMessage) {
     await interaction.editReply({
-      content: `Sent message to ${user}: ${content}`
+      content: `Sent message to ${user}: ${content}`,
+      allowedMentions: { parse: [] }
     });
   } else {
     await interaction.editReply({
@@ -107,12 +109,14 @@ const handleMuteDirectMessage = async (interaction) => {
     const endUnixSeconds = Math.round(endUnixMilliseconds / 1000);
     mutes.set(user.id, endUnixMilliseconds);
     await interaction.reply({
-      content: `Muted DMs from ${user} until <t:${endUnixSeconds}:f> (${timeMinutes} minutes) (also resets upon server restart)`
+      content: `Muted DMs from ${user} until <t:${endUnixSeconds}:f> (${timeMinutes} minutes) (also resets upon server restart)`,
+      allowedMentions: { parse: [] }
     });
   } else {
     mutes.delete(user.id);
     await interaction.reply({
-      content: `Unmuted DMs from ${user}`
+      content: `Unmuted DMs from ${user}`,
+      allowedMentions: { parse: [] }
     });
   }
 };

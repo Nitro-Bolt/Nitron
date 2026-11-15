@@ -350,6 +350,7 @@ const newHashedImage = async (attachment, hash, interactionAuthor) => {
 
   await logChannel.send({
     content: `🖼️ ${interactionAuthor.tag} hashed a new image with hash \`${hash}\``,
+    allowedMentions: { parse: [] },
     files: [{
         attachment: attachment,
         name: "SPOILER_newlyHashedAttachment.png"
@@ -363,6 +364,7 @@ const removeHashedImage = async (attachmentData, interactionAuthor) => {
 
   await logChannel.send({
     content: `🖼️ ${interactionAuthor.tag} removed image \`${hash}\` from hashes`,
+    allowedMentions: { parse: [] },
     files: [{
         attachment: buffer,
         name: "SPOILER_removedHash.png",
@@ -383,6 +385,7 @@ const deleteHashedImage = async (flagged, message) => {
 
   await logChannel.send({
     content: deleteResponse,
+    allowedMentions: { parse: [] },
     files: attachments
   });
 }
@@ -537,7 +540,8 @@ const auditLogs = async (auditLog) => {
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        content: webhookLog
+        content: webhookLog,
+        allowed_mentions: { parse: [] }
       })
     });
   }
