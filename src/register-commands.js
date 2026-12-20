@@ -51,6 +51,7 @@ const commands = [
             option
                 .setName("game")
                 .setDescription("Game to receive DMs for")
+                .setRequired(true)
                 .addChoices(
                     {name: "Among Us", value: "Among Us"},
                     {name: "scribbl.io", value: "scribbl.io"},
