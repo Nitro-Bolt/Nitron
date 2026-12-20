@@ -40,6 +40,26 @@ const commands = [
         .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
         .setContexts(InteractionContextType.Guild),
     new SlashCommandBuilder()
+        .setName('gamenight')
+        .setDescription('Ping all users who enabled pings for these game night games')
+        .setDefaultMemberPermissions(PermissionFlagsBits.ModerateMembers)
+        .setContexts(InteractionContextType.Guild),
+    new SlashCommandBuilder()
+        .setName('togglegame')
+        .setDescription('Enable or disable DMs for a game night game when pings go out')
+        .addStringOption(option =>
+            option
+                .setName("game")
+                .setDescription("Game to receive DMs for")
+                .addChoices(
+                    {name: "Among Us", value: "Among Us"},
+                    {name: "scribbl.io", value: "scribbl.io"},
+                    {name: "Gartic Phone", value: "Gartic Phone"},
+                    {name: "Minecraft", value: "Minecraft"}
+                )
+        )
+        .setContexts(InteractionContextType.Guild),
+    new SlashCommandBuilder()
         .setName('timeout')
         .setDescription('Timeout a user')
         .addUserOption(option => option

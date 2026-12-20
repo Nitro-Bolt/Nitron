@@ -32,6 +32,8 @@ const slowmode = require('./modules/slowmode');
 const timeout = require('./modules/timeout');
 const dmMail = require('./modules/dm-mail');
 const hashImages = require('./modules/hash-images');
+const pingGameNight = require('./modules/gamenight-pings');
+const toggleGame = require('./modules/toggle-game');
 const bigBrother = tryRequire('./modules/big-brother');
 
 const activityMessages = [
@@ -196,6 +198,12 @@ metrics.on(Events.InteractionCreate, async (interaction) => {
                 break;
             case 'hashimages':
                 await hashImages.hashNewAttachment(interaction);
+                break;
+            case 'gamenight':
+                await pingGameNight.pingGameNight(interaction);
+                break;
+            case 'togglegame':
+                await toggleGame.toggleGame(interaction);
                 break;
             case 'Report User':
                 await contactMods.reportUser(interaction);

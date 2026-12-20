@@ -380,13 +380,22 @@ const deleteHashedImage = async (flagged, message) => {
     const { flaggedAttachment, flaggedId, similarity } = attachment;
 
     deleteResponse += '\n- ' + `Attachment ${i+1} matched hash ID ${flaggedId} by ${similarity}%`; // additionally, list the confidence of each image (to how much it matches with any hashed image)
-    return { attachment: attachment.flaggedAttachment, name: `SPOILER_removed_by_${flaggedId}.png` };
+    return { attachment: flaggedAttachment, name: `SPOILER_removed_by_${flaggedId}.png` };
   });
 
   await logChannel.send({
     content: deleteResponse,
     allowedMentions: { parse: [] },
     files: attachments
+  });
+}
+
+const gameNightPing = async (games, interaction) => {
+  const logChannel = await client.channels.fetch(config.logChannelId);
+
+  await logChannel.send({
+    content: `🎮 <@${interaction.user.id}> pinged the following games for game night:` + '\n\n' + `${games.map(game => `**${game}**`).join('\n')}`,
+    allowedMentions: { parse: [] }
   });
 }
 
@@ -563,5 +572,6 @@ module.exports = {
   auditLogs,
   newHashedImage,
   deleteHashedImage,
-  removeHashedImage
+  removeHashedImage,
+  gameNightPing
 };
