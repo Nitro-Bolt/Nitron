@@ -7,7 +7,7 @@ const toggleGame = async (interaction) => {
   const gamesAlreadyPresent = db.prepare(`
     SELECT games FROM gameNightPings
     WHERE userId = ?
-  `).get(interaction.user.id).games;
+  `).get(interaction.user.id)?.games ?? "";
   const gamesArray = gamesAlreadyPresent.split(',');
 
   if (gamesArray.includes(game)) {
