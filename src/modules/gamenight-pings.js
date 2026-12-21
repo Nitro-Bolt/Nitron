@@ -41,9 +41,13 @@ const pingGameNight = async (interaction) => {
               {
                 label: "Minecraft",
                 value: "Minecraft"
+              },
+              {
+                label: "UNO",
+                value: "UNO"
               }
             )
-            .setMaxValues(4) // remember to update this with the amount of games; must be equal to however many are present
+            .setMaxValues(5) // remember to update this with the amount of games; must be equal to however many are present
             .setMinValues(1) // ^^ additionally, remember to add it to register-commands (line 52)
             .setCustomId("ping-games")
         )

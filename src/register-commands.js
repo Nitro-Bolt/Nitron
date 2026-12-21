@@ -56,7 +56,8 @@ const commands = [
                     {name: "Among Us", value: "Among Us"},
                     {name: "scribbl.io", value: "scribbl.io"},
                     {name: "Gartic Phone", value: "Gartic Phone"},
-                    {name: "Minecraft", value: "Minecraft"}
+                    {name: "Minecraft", value: "Minecraft"},
+                    {name: "UNO", value: "UNO"}
                 )
         )
         .setContexts(InteractionContextType.Guild),
