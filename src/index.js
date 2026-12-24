@@ -155,6 +155,8 @@ metrics.on(Events.VoiceStateUpdate, async (oldState, newState) => {
 });
 
 metrics.on(Events.InteractionCreate, async (interaction) => {
+    if (interaction.guildId !== process.env.guildId) return; // incase SOMEBODY leaves it a user app and it's used elsewhere
+
     try {
         if (!interaction.isCommand() && interaction.customId) {
             // for components and other non-slash commands
