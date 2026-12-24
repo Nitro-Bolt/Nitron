@@ -5,7 +5,8 @@ const {
     ContextMenuCommandBuilder,
     ApplicationCommandType,
     PermissionFlagsBits,
-    InteractionContextType
+    InteractionContextType,
+    ApplicationIntegrationType
 } = require('discord.js');
 
 const {
@@ -202,7 +203,13 @@ const commands = [
         .setName('Thread owner: Unpin')
         .setType(ApplicationCommandType.Message)
         .setContexts(InteractionContextType.Guild)
-];
+].map(i => {
+    if (i.contexts?.length === 1 && i.contexts[0] === InteractionContextType.Guild) {
+        // We can assume that we also want the integration type to be for Guilds only
+        i.setIntegrationTypes(ApplicationIntegrationType.GuildInstall);
+    }
+    return i;
+});
 
 const run = async () => {
     const rest = new REST().setToken(token);
