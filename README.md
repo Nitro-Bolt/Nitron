@@ -19,19 +19,19 @@ Copy `config.env.example` as `config.env` and replace the fields appropriately. 
 Install dependencies:
 
 ```bash
-npm ci
+pnpm install --frozen-lockfile
 ```
 
 Tell Discord about the bot commands:
 
 ```bash
-node src/register-commands
+pnpm run register-commands
 ```
 
 Start the bot:
 
 ```bash
-node src/index
+pnpm start
 ```
 
 ## Metrics
